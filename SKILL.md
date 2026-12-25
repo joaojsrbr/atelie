@@ -1,6 +1,6 @@
 ---
 name: atelie
-description: Junta cinco especialistas de design (Emil, Garden, AI Design, Awwwards e Review) e um método para ideias fora do comum, e chama só o que o trabalho pede. Use para feature nova, ideia insana ou diferente, "o que falta no app", tela nova, redesenho, "melhorar o design", "refinar", "deixar bonito"; para site, landing page, portfólio ou página de projeto; para achar, corrigir ou revisar animação; para nota ou crítica de uma tela; e quando algo parecer genérico, simples, raso, feio ou slop. Use também quando a pessoa disser "ateliê", "atelie" ou o nome de um dos cinco. Não use para corrigir bug sem parte visual, renomear, commit, release ou pergunta de fato.
+description: Junta cinco especialistas de design (Emil, Garden, AI Design, Awwwards e Review) e um método para ideias fora do comum, e chama só o que o trabalho pede. Use para feature nova, ideia insana ou diferente, "o que falta no app", tela nova, redesenho, "melhorar o design", "refinar", "deixar bonito"; para seguir uma referência ("faz igual a esse site", um print, outro app); para levar um protótipo aprovado ao app de verdade ou juntar telas; para site, landing page, portfólio ou página de projeto; para achar, corrigir ou revisar animação; para nota ou crítica de uma tela; e quando algo parecer genérico, simples, raso, feio ou slop. Use também quando a pessoa disser "ateliê", "atelie" ou o nome de um dos cinco. Não use para corrigir bug sem parte visual, renomear, commit, release ou pergunta de fato.
 argument-hint: "[o trabalho] [só ideias | direto | só parecer | com júri]"
 ---
 
@@ -55,8 +55,8 @@ Diga em uma linha qual é o trabalho e quem manda. Leia só as referências dess
 2. **Uma parada só.** Página nova ou cara nova: mostre a direção com uma imagem e dado real, e espere.
    Com `direto`, ou se a pessoa já escolheu, não pare.
 3. Monte primeiro parado e completo, bonito sem animação. O movimento entra depois, com o Emil.
-4. Traduza para a plataforma. As fontes falam CSS e React; em egui, nativo ou jogo leve o princípio e
-   o número, não o código.
+4. Traduza para a plataforma. As fontes falam CSS e React; em app nativo ou jogo leve o princípio e o
+   número, não o código. É egui? Leia [egui.md](referencias/egui.md) antes de escrever a interface.
 
 ### Trabalho longo: a ficha
 

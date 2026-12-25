@@ -55,7 +55,20 @@ git. O `gosto.modelo.md` é o ponto de partida.
 
 - `SKILL.md`: a tabela de quem manda e o passo a passo
 - `referencias/`: um arquivo por especialista, mais as lentes de ideia e os sinais de design genérico
+- `referencias/egui.md`: como levar movimento e acabamento para apps em Rust com egui
 - `scripts/sortear.mjs`: sorteia pessoas, restrições e domínios para abrir ideias
+- `testes/`: pedidos de exemplo e o que a skill deve decidir em cada um
+
+## Testar uma mudança
+
+```sh
+node testes/rodar.mjs --conferir
+node testes/rodar.mjs
+```
+
+O primeiro confere links, pesos e tamanhos, sem custo. O segundo manda os pedidos de
+`testes/casos.json` ao Claude Code e compara as decisões; ele gasta uso da sua conta. Precisa do
+Node.js 18 ou mais novo e do comando `claude` conectado.
 
 ## Créditos e licença
 

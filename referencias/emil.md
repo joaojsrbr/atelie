@@ -47,7 +47,7 @@ Nunca começar devagar (`ease-in`): atrasa bem o momento em que a pessoa está o
 - Sair é mais rápido que entrar. Decidir pode ser lento (segurar para apagar, 2 s); a resposta do
   sistema é seca (200 ms).
 - **Interromper:** o que dispara rápido muda de rumo de onde está. Em CSS, transição ou mola, nunca
-  `@keyframes`. Em egui, animar em direção ao alvo atual, não tocar uma sequência.
+  `@keyframes`. Em egui, a curva pronta salta ao inverter: veja [egui.md](egui.md).
 - Dica: a primeira espera, as vizinhas abrem na hora.
 - Troca que mostra dois objetos sobrepostos: borrão de 2 px no meio.
 - Grupo: 30 a 80 ms entre itens, uma entrada por recipiente, sem travar o clique.
