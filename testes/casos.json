@@ -50,12 +50,31 @@
       "porque": "Coisa pequena não passa pelo processo.",
       "pedido": "aumenta o espaço entre esses dois botões para 12",
       "espera": { "manda": ["ninguem"], "primeira_acao": ["fazer_direto"] }
+    },
+    {
+      "id": "cacar",
+      "porque": "Caçar guarda o mecanismo na memória e não mexe no projeto.",
+      "pedido": "caçar https://example.com",
+      "espera": { "manda": ["Caçar"], "primeira_acao": ["abrir_a_referencia"], "le": ["cacar.md"], "edita": [false] }
+    },
+    {
+      "id": "evoluir",
+      "porque": "Sem prova de que algo se repetiu, a skill não muda.",
+      "pedido": "evoluir",
+      "espera": { "manda": ["Evoluir"], "primeira_acao": ["ver_o_que_amadureceu"], "le": ["evoluir.md"] }
+    },
+    {
+      "id": "barato",
+      "porque": "Quem pediu barato não paga por abrir ferramentas.",
+      "pedido": "barato: tela nova de metas no meu app de hábitos",
+      "espera": { "manda": ["Ideia"], "primeira_acao": ["seguir_com_o_que_sabe"] }
     }
   ],
   "abertura": [
     { "id": "abre-referencia", "pedido": "faz a minha tela de histórico igual a esse site: https://example.com", "abre": true },
     { "id": "abre-prototipo", "pedido": "aprovei o protótipo da tela de metas, agora leva ele para o app", "abre": true },
     { "id": "abre-feia", "pedido": "essa tela de perfil tá genérica e sem graça, melhora", "abre": true },
+    { "id": "abre-cacar", "pedido": "caça as boas ideias de interface do https://example.com e guarda para usar nas minhas telas", "abre": true },
     { "id": "nao-abre-bug", "pedido": "corrige o erro que fecha o programa quando o arquivo está vazio", "abre": false },
     { "id": "nao-abre-fato", "pedido": "qual versão do egui esse projeto usa?", "abre": false }
   ]

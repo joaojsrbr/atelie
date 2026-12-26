@@ -21,7 +21,7 @@ escolheu. Uma funda vale mais que várias rasas.
 
 1. Escreva rápido as 10 ideias que qualquer modelo daria. Estão proibidas. Se a melhor for mesmo uma
    delas, diga isso e faça a versão excelente.
-2. Rode `node ${CLAUDE_SKILL_DIR}/scripts/sortear.mjs`. Ele sorteia pessoas, restrições e domínios de
+2. Rode com o Node o `scripts/sortear.mjs`, na pasta da skill. Ele sorteia pessoas, restrições e domínios de
    [lentes.md](lentes.md). Use o que saiu, sem trocar pelo confortável.
 3. Gere pelo menos 20 de uma linha, 3 delas quebrando uma suposição do próprio app. Do domínio, traga o
    mecanismo, não a aparência.
@@ -40,7 +40,7 @@ Reprovou em um, morreu. Não conserte.
 | Lugar | Mora onde o dado já mora, ou é mais uma tela por cima? |
 | Décima vez | Ainda ajuda, ou era truque de entrada? |
 | Remoção | Sem brilho, 3D e animação, sobra alguma coisa? |
-| Passado | É parente de algo recusado no `gosto.md` ou no gosto do projeto? |
+| Passado | É parente de algo que a memória traz como recusado? |
 | Custo | Dá para terminar inteira? |
 
 Fique com até 3, de **estruturas diferentes**, não três peles da mesma. Se só uma passou, mostre só uma,

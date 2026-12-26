@@ -29,7 +29,7 @@ No macOS e no Linux:
 git clone https://github.com/joaojsrbr/atelie ~/.claude/skills/atelie
 ```
 
-Abra uma sessão nova do Claude Code depois de instalar. O sorteio de ideias precisa do Node.js.
+Abra uma sessão nova do Claude Code depois de instalar. A memória e o sorteio de ideias precisam do Node.js.
 
 ## Usar
 
@@ -38,24 +38,47 @@ Abra uma sessão nova do Claude Code depois de instalar. O sorteio de ideias pre
 /atelie só ideias para a página inicial
 /atelie direto deixa esse formulário mais claro
 /atelie só parecer dessa tela
+/atelie barato tela de metas
+/atelie caçar https://um-site-que-voce-admira.com
+/atelie evoluir
 ```
 
 - `só ideias`: para antes de construir.
 - `direto`: não para para mostrar a direção.
 - `só parecer`: dá nota e consertos, sem editar nada.
 - `com júri`: um subagente novo dá a nota sem saber a intenção.
+- `barato`: gasta menos: não abre ferramentas, faz menos ideias e capturas, e não dá nota.
 
-## O gosto
+## O cérebro
 
-A skill anota o que você aprova e recusa e consulta isso antes de cada trabalho. O que vale sempre fica
-em `gosto.md`, e o que é de um projeto só, em `gosto/<projeto>.md`. Os dois ficam na sua máquina, fora do
-git. O `gosto.modelo.md` é o ponto de partida.
+A skill anota o que você aprova e recusa e consulta isso antes de cada trabalho. Só entra na conversa o que
+cabe em mil tokens, com as recusas primeiro, então a memória pode crescer sem encarecer o uso.
+
+- `gosto.md`: o que vale sempre. `gosto/<projeto>.md`: o que é de um projeto só.
+- `presas.md`: o que foi aprendido em referências.
+
+São arquivos de texto, ficam na sua máquina, fora do git, e você pode corrigir à mão. Para ver tudo:
+
+```sh
+node scripts/cerebro.mjs lembrar --tudo
+```
+
+## O predador
+
+- **Caçar:** a skill usa uma referência de verdade e guarda até três mecanismos dela, nunca a aparência. A
+  presa volta sozinha quando um trabalho parecido aparece, e poupa abrir tudo de novo.
+- **Evoluir:** queixa que se repetiu, ou presa que serviu três vezes, pode virar regra da skill. Primeiro um
+  teste mostra a falha, depois a regra muda, e ela só fica se nenhum teste antigo cair e você aprovar.
+
+A evolução não engorda a skill: cada arquivo tem um teto de tokens, e regra nova entra no lugar de outra.
 
 ## Arquivos
 
 - `SKILL.md`: a tabela de quem manda e o passo a passo
 - `referencias/`: um arquivo por especialista, mais as lentes de ideia e os sinais de design genérico
 - `referencias/egui.md`: como levar movimento e acabamento para apps em Rust com egui
+- `referencias/cacar.md` e `evoluir.md`: como a skill aprende
+- `scripts/cerebro.mjs`: a memória
 - `scripts/sortear.mjs`: sorteia pessoas, restrições e domínios para abrir ideias
 - `testes/`: pedidos de exemplo e o que a skill deve decidir em cada um
 
@@ -63,11 +86,13 @@ git. O `gosto.modelo.md` é o ponto de partida.
 
 ```sh
 node testes/rodar.mjs --conferir
+node testes/cerebro.test.mjs
 node testes/rodar.mjs
 ```
 
-O primeiro confere links, pesos e tamanhos, sem custo. O segundo manda os pedidos de
-`testes/casos.json` ao Claude Code e compara as decisões; ele gasta uso da sua conta. Precisa do
+O primeiro confere links, pesos e tamanhos, e mostra quantos tokens cada rota custa. O segundo testa a
+memória. Os dois são sem custo. O terceiro manda os pedidos de `testes/casos.json` ao Claude Code, compara
+as decisões e mostra o gasto; ele usa a sua conta. Precisa do
 Node.js 18 ou mais novo e do comando `claude` conectado.
 
 ## Créditos e licença

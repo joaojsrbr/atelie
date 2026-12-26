@@ -1,49 +1,57 @@
 ---
 name: atelie
-description: Junta cinco especialistas de design (Emil, Garden, AI Design, Awwwards e Review) e um método para ideias fora do comum, e chama só o que o trabalho pede. Use para feature nova, ideia insana ou diferente, "o que falta no app", tela nova, redesenho, "melhorar o design", "refinar", "deixar bonito"; para seguir uma referência ("faz igual a esse site", um print, outro app); para levar um protótipo aprovado ao app de verdade ou juntar telas; para site, landing page, portfólio ou página de projeto; para achar, corrigir ou revisar animação; para nota ou crítica de uma tela; e quando algo parecer genérico, simples, raso, feio ou slop. Use também quando a pessoa disser "ateliê", "atelie" ou o nome de um dos cinco. Não use para corrigir bug sem parte visual, renomear, commit, release ou pergunta de fato.
-argument-hint: "[o trabalho] [só ideias | direto | só parecer | com júri]"
+description: Junta cinco especialistas de design (Emil, Garden, AI Design, Awwwards e Review) e um método para ideias fora do comum, e chama só o que o trabalho pede. Use para feature nova, ideia insana ou diferente, "o que falta no app", tela nova, redesenho, "melhorar o design", "refinar", "deixar bonito"; para seguir uma referência ("faz igual a esse site", um print, outro app); para levar um protótipo aprovado ao app de verdade ou juntar telas; para site, landing page, portfólio ou página de projeto; para achar, corrigir ou revisar animação; para nota ou crítica de uma tela; para caçar um site, app ou skill e guardar o que ensina; para evoluir a própria skill; e quando algo parecer genérico, simples, raso, feio ou slop. Use também quando a pessoa disser "ateliê", "atelie" ou o nome de um dos cinco. Não use para corrigir bug sem parte visual, renomear, commit, release ou pergunta de fato.
+argument-hint: "[o trabalho] [só ideias | direto | só parecer | com júri | barato] ou caçar [link] ou evoluir"
 ---
 
 # Ateliê
 
 Cinco especialistas, uma bancada. O erro comum é chamar todos: as regras deles se contradizem e o
-resultado vira média. Aqui o **trabalho escolhe** quem manda, e os outros só ajudam.
+resultado vira média. Aqui o **trabalho escolhe** quem manda, e os outros só ajudam. Bateu uma regra com
+a outra? Vale a de quem manda; em movimento, a do Emil.
 
 Pedido: $ARGUMENTS
 
 ## 1. Quem manda
 
-Diga em uma linha qual é o trabalho e quem manda. Leia só as referências dessa linha.
+Diga em uma linha qual é o trabalho e quem manda, e leia só essa referência. O Emil ajuda em todos menos
+no parecer: leia o dele só na hora do movimento, se houver.
 
-| O trabalho | Manda | Ajuda |
-|---|---|---|
-| **Feature ou tela nova de app**, "o que falta", ideia diferente | [Ideia](referencias/ideia.md) | Emil |
-| Página que precisa **converter**: baixar, assinar, comprar, inscrever | [AI Design](referencias/ai-design.md) | Emil |
-| Página que precisa **impressionar**: portfólio, lançamento, marca, projeto | [Awwwards](referencias/awwwards.md) | Emil |
-| **Mexer no que já existe**: acrescentar, modernizar, refazer | [Garden](referencias/garden.md) | Emil, se houver movimento |
-| A pessoa **mandou uma referência**: site, print, outro app | [Garden](referencias/garden.md), "Referência da pessoa" | Emil, se houver movimento |
-| **Levar o protótipo aprovado** para o app ou site de verdade | [Garden](referencias/garden.md), "Do protótipo ao app" | Emil |
-| Pedido vago, sem referência: "faz algo bonito" | [Garden](referencias/garden.md), três direções | quem a direção pedir |
-| Painel, protótipo ou apresentação em HTML | [Garden](referencias/garden.md) | Emil |
-| **Movimento**: o que animar, o que tirar, por que está estranho | [Emil](referencias/emil.md) | ninguém |
-| **Parecer**: nota, crítica, "está bom?" | [Review](referencias/review.md) | ninguém, e não edita |
+| O trabalho | Manda |
+|---|---|
+| **Feature ou tela nova de app**, "o que falta", ideia diferente | [Ideia](referencias/ideia.md) |
+| Página que precisa **converter**: baixar, assinar, comprar, inscrever | [AI Design](referencias/ai-design.md) |
+| Página que precisa **impressionar**: portfólio, lançamento, marca, projeto | [Awwwards](referencias/awwwards.md) |
+| **Mexer no que já existe**: acrescentar, modernizar, refazer | [Garden](referencias/garden.md) |
+| A pessoa **mandou uma referência**: site, print, outro app | Garden, "Referência da pessoa" |
+| **Levar o protótipo aprovado** para o app ou site de verdade | Garden, "Do protótipo ao app" |
+| Pedido vago, sem referência: "faz algo bonito" | Garden, três direções |
+| Painel, protótipo ou apresentação em HTML | Garden |
+| **Movimento**: o que animar, o que tirar, por que está estranho | [Emil](referencias/emil.md) |
+| **Parecer**: nota, crítica, "está bom?" | [Review](referencias/review.md), e não edita |
+
+Dois trabalhos são da própria skill: **caçar** uma referência sem ter tela para fazer agora
+([caçar](referencias/cacar.md)) e **evoluir** a skill ([evoluir](referencias/evoluir.md)).
 
 - Converter e impressionar ao mesmo tempo? Manda o que dói mais se falhar. Do outro, traga uma coisa
   só: a prova ao lado da promessa, ou o momento marcante.
-- O pedido mistura motor, dado e tela? A tela continua passando por aqui: diga quem manda nela e leia a
-  referência antes de desenhar, mesmo que o motor venha primeiro.
+- O pedido mistura motor, dado e tela? A tela passa por aqui: leia a referência antes de desenhar, mesmo
+  que o motor venha primeiro.
 - É ajuste pequeno? Faça e pronto, sem passar por aqui.
 - A tela já está boa? Diga que está, e proponha no máximo três ajustes.
 
 ## 2. Antes de desenhar
 
 1. Leia as regras do projeto (CLAUDE.md, guia de design, memórias). **Elas ganham dos cinco.**
-2. Leia `gosto.md`, na pasta desta skill, e `gosto/<projeto>.md`, se existir: o que a pessoa já aprovou
-   e recusou. O que foi recusado não volta com outro nome. Não há `gosto.md`? Copie de
-   [gosto.modelo.md](gosto.modelo.md).
+2. Pergunte à memória, com 3 a 6 palavras do trabalho. Ela devolve o que a pessoa aprovou e recusou, e as
+   **presas**: o que referências já ensinaram. O que foi recusado não volta com outro nome.
+   `node "${CLAUDE_SKILL_DIR}/scripts/cerebro.mjs" lembrar palavras do trabalho --projeto nome`
+   Sem Node, leia `gosto.md` e `gosto/<projeto>.md`, ao lado deste arquivo.
 3. Veja o que existe hoje rodando, não só o código.
 4. Em tela ou feature nova, abra **2 ou 3 ferramentas que as pessoas já usam para isso** antes de ter
    ideia. Anote que estrutura elas têm em comum e o que nenhuma resolve. A pessoa mandou uma? É essa.
+   A memória trouxe presa desse tipo de ferramenta? Use, e abra só uma nova. Mecanismo reutilizável vira
+   presa.
 5. Junte os fatos: textos, imagens, números e marca de verdade. Produto ou versão de que você não tem
    certeza, confira na fonte antes.
 6. Fato que falta fica marcado como falta. Nunca inventar número, preço, cliente, prêmio, depoimento
@@ -60,8 +68,8 @@ Diga em uma linha qual é o trabalho e quem manda. Leia só as referências dess
 
 ### Trabalho longo: a ficha
 
-Se o trabalho passa de uma tela ou vai ao app, guarde `atelie-ficha.md` numa pasta fora do git do
-projeto. Conversa comprida é resumida, e o resumo perde as referências. A ficha tem:
+Se o trabalho passa de uma tela ou vai ao app, guarde `atelie-ficha.md` fora do git do projeto, porque o
+resumo da conversa perde as referências. A ficha tem:
 
 - o pedido, com as palavras da pessoa, e quem manda
 - a direção escolhida e o que já foi recusado
@@ -72,7 +80,7 @@ projeto. Conversa comprida é resumida, e o resumo perde as referências. A fich
 
 ### Quando a pessoa recusa
 
-- **Disse o motivo:** registre em `gosto.md` e refaça a estrutura, não a pele.
+- **Disse o motivo:** anote na memória e refaça a estrutura, não a pele.
 - **Não disse, ou é a segunda recusa:** pare antes de montar outra. Faça **uma** pergunta: errei o
   assunto, a estrutura ou o visual? Se foi a estrutura, mostre três bem diferentes.
 - Recusa sem motivo não vira regra. Anote como "incerta" até a pessoa explicar.
@@ -94,41 +102,38 @@ Antes da nota, três olhares rápidos na captura:
 Com `com júri`, um subagente novo dá a nota sem saber a intenção. Sem esse pedido, não abra subagente:
 dê a nota você mesmo e diga que foi autoavaliação.
 
-## Quando eles discordam
+## Gastar pouco
 
-| Assunto | Um diz | Outro diz | Aqui |
-|---|---|---|---|
-| Duração | AI Design: 500 ms ou mais | Emil: até 300 ms | Interface segue o Emil. Só entrada de seção em página pode ser longa |
-| Tela parada | Awwwards: algo respira | Emil: menos é mais | Só respira em página de impressionar, e só o conceito. Em app, parado é parado |
-| A pessoa pediu animação | A pessoa: quer | Emil: recuse a maioria | O Emil escolhe onde e como, não se vai ter |
-| Confirmar | Garden: três paradas | Awwwards: nenhuma | Uma, na direção |
-| Letra | AI Design: lista fixa | Garden: a da marca | A do projeto. Sem projeto, a que o assunto pede, nunca a do costume |
-| Estrutura | AI Design: ordem provada | Awwwards: cada seção com um desenho | A ordem do argumento é da AI Design, o desenho é da Awwwards |
-| Espaço vazio | Garden: 40% ou mais | Painel denso precisa caber | Só em página. Tela de trabalho segue a densidade do uso |
-| Degradê no título, frase que acende palavra por palavra | AI Design: sempre | Awwwards: o efeito sai do conceito | Só se o conceito pedir |
+- Não releia o que está na conversa. Edite o trecho, não reescreva o arquivo.
+- Captura custa perto de largura × altura ÷ 750 tokens: 1440×900 dá 1,7 mil. Recorte a parte que mudou;
+  tela inteira, só para a direção e para a nota.
+- De uma página de referência, tire medidas e estrutura com um script, sem trazer o HTML para a conversa.
+  De build e teste, traga só o erro.
+
+Com `barato`: não abra ferramentas, use as presas e o que já sabe, e diga isso; 8 ideias em vez de 20; uma
+direção; duas capturas; sem nota. Regra do projeto, memória, dado real e ver rodando nunca saem.
 
 ## Outras skills
 
-Use só se estiverem instaladas e o trabalho pedir. As regras do projeto e o gosto ganham delas.
+Só se instaladas e o trabalho pedir. As regras do projeto e o gosto ganham delas.
 
-| Skill | Quando |
-|---|---|
-| `game-ux-ui-design` | tela de jogo, ou app com cara de jogo |
-| `egui` | interface em Rust |
-| `choreograph`, `interrupt-ui` | vários elementos juntos; animação que pula ou reinicia |
-| `shader-art-coding` | efeito em GLSL |
+- `game-ux-ui-design`: tela de jogo, ou app com cara de jogo
+- `egui`: interface em Rust
+- `choreograph`, `interrupt-ui`: vários elementos juntos; animação que pula ou reinicia
+- `shader-art-coding`: efeito em GLSL
 
 ## Entregar
 
 Curto: o que mudou, quem mandou, o que foi visto rodando e em que tamanhos, o que não foi, e o que
 ficou marcado como falta. Mudança importante leva a nota, e se foi júri ou autoavaliação.
 
-Quando a pessoa reagir, registre a frase dela com data e a regra que fica:
+Quando a pessoa reagir, anote a frase dela e a regra que fica, em até 40 palavras:
 
-- Vale em qualquer projeto? `gosto.md`. Só neste? `gosto/<projeto>.md`.
-- Uma linha por reação, com até 40 palavras. Se já há linha do mesmo assunto, atualize.
-- Repetiu a mesma queixa? A regra não está funcionando onde está: proponha levá-la para uma checklist.
+`node "${CLAUDE_SKILL_DIR}/scripts/cerebro.mjs" anotar recusado 'o que foi mostrado: "frase" · regra'`
 
-Esses arquivos são pessoais e ficam fora do git.
+- É pessoal, fora do git. Tipos: `recusado`, `aprovado`, `jeito` (de trabalhar) e `presa`. Só vale neste projeto? `--projeto nome`.
+- Já havia linha parecida? O script mostra o id: `reforcar id 'texto atualizado'`. Presa que a pessoa
+  aprovou na tela também se reforça.
+- O script avisou que já pode virar regra? Ofereça `/atelie evoluir`, sem começar sozinho.
 
 De onde veio cada coisa: [fontes.md](referencias/fontes.md).
