@@ -77,3 +77,10 @@ a cada volta.
 - [ ] Texto alternativo, um `h1`, marcos da página e pular para o conteúdo
 - [ ] Privacidade, termos e aviso de cookies, onde o caso exige
 - [ ] Página só de campanha fica fora da busca
+
+## Onde ela perde
+
+- Duração: interface segue o Emil, até 300 ms. Só entrada de seção pode ser longa.
+- Letra: a do projeto. Sem projeto, a que o assunto pede, nunca a do costume.
+- A página também precisa impressionar? A ordem do argumento é daqui; o desenho de cada seção, da Awwwards.
+- Degradê no título e frase que acende palavra por palavra: só se o conceito pedir.

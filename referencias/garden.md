@@ -114,5 +114,6 @@ físico pede foto de verdade, não silhueta desenhada.
   estados.
 - **Apresentação:** 1920×1080 que se ajusta à janela, uma ideia por página, texto de 24 px ou mais,
   setas do teclado, numeração a partir de 1.
-- **Painel:** a cor significa algo, sem grade, 3D ou sombra sobrando.
+- **Painel:** a cor significa algo, sem grade, 3D ou sombra sobrando. A densidade é a do uso: respiro
+  grande é de página, não de tela de trabalho.
 - **Comparar opções:** lado a lado se é só visual, clicável se é fluxo.

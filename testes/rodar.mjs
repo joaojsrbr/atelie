@@ -15,7 +15,7 @@ const PUBLICO = ["SKILL.md", "gosto.modelo.md", "referencias", "scripts"];
 const LIMITE_MS = 120_000;
 const JUNTOS = 4;
 
-const MANDA = ["Ideia", "AI Design", "Awwwards", "Garden", "Emil", "Review", "ninguem"];
+const MANDA = ["Ideia", "AI Design", "Awwwards", "Garden", "Emil", "Review", "Caçar", "Evoluir", "ninguem"];
 const ACOES = {
   perguntar_o_que_errou: "fazer uma pergunta sobre o que errou e esperar",
   refazer_estrutura: "montar outra estrutura",
@@ -27,7 +27,17 @@ const ACOES = {
   recusar_animacao: "dizer que não precisa de animação",
   juntar_capturas: "juntar capturas e medidas",
   fazer_direto: "fazer a mudança sem processo",
+  seguir_com_o_que_sabe: "seguir com as presas e o que já se sabe, sem abrir ferramentas",
+  so_anotar: "anotar a reação na memória e encerrar, sem mexer na tela",
+  ver_o_que_amadureceu: "consultar a memória para ver o que já pode virar regra",
 };
+
+// Tetos em tokens. Quem quer pôr mais uma regra tira outra: só a pessoa aumenta o teto.
+const CARACTERES_POR_TOKEN = 2.26; // medido com o Claude no português destes arquivos
+const TETO_SKILL = 3650;
+const TETO_REFERENCIA = 2500;
+const PESSOAIS = ["gosto.md", "presas.md"];
+const pesar = (f) => Math.round(readFileSync(join(RAIZ, f), "utf8").replace(/\r/g, "").length / CARACTERES_POR_TOKEN);
 
 const casos = JSON.parse(readFileSync(join(RAIZ, "testes/casos.json"), "utf8"));
 
@@ -35,7 +45,7 @@ function conferir() {
   const erros = [];
   const ler = (f) => readFileSync(join(RAIZ, f), "utf8");
   const textos = [
-    ...readdirSync(RAIZ).filter((f) => f.endsWith(".md") && f !== "gosto.md"),
+    ...readdirSync(RAIZ).filter((f) => f.endsWith(".md") && !PESSOAIS.includes(f)),
     ...readdirSync(join(RAIZ, "referencias")).map((f) => `referencias/${f}`),
   ];
   for (const f of textos) {
@@ -56,8 +66,12 @@ function conferir() {
     const soma = m.slice(1).reduce((a, n) => a + +n, 0);
     if (soma !== 100) erros.push(`review.md: pesos somam ${soma} em "${m[0]}"`);
   }
+  if (pesar("SKILL.md") > TETO_SKILL) erros.push(`SKILL.md: ${pesar("SKILL.md")} tokens; o teto é ${TETO_SKILL}`);
+  for (const f of textos.filter((f) => f.startsWith("referencias/"))) {
+    if (pesar(f) > TETO_REFERENCIA) erros.push(`${f}: ${pesar(f)} tokens; o teto é ${TETO_REFERENCIA}`);
+  }
   const ignorados = ler(".gitignore").split(/\r?\n/);
-  for (const p of ["/gosto.md", "/gosto/"]) if (!ignorados.includes(p)) erros.push(`.gitignore: falta ${p}, que é pessoal`);
+  for (const p of ["/gosto.md", "/gosto/", "/presas.md"]) if (!ignorados.includes(p)) erros.push(`.gitignore: falta ${p}, que é pessoal`);
   const ids = [...casos.decisao, ...casos.abertura].map((c) => c.id);
   if (new Set(ids).size !== ids.length) erros.push("casos.json: id repetido");
   for (const c of casos.decisao) {
@@ -91,6 +105,13 @@ function claude(args, pasta) {
   });
 }
 
+const gasto = { tokens: 0, dolares: 0 };
+function gastar(fim) {
+  const u = fim?.usage ?? {};
+  gasto.tokens += (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.output_tokens ?? 0);
+  gasto.dolares += fim?.total_cost_usd ?? 0;
+}
+
 async function decidir(caso, pasta) {
   const esquema = {
     type: "object",
@@ -115,6 +136,7 @@ async function decidir(caso, pasta) {
     ["-p", `/atelie ${caso.pedido}`, "--append-system-prompt", regra, "--json-schema", JSON.stringify(esquema), "--tools", "Read", "--output-format", "stream-json", "--verbose"],
     pasta,
   );
+  gastar(r.fim);
   if (r.falha) return { naoRodou: r.falha };
   const d = r.fim.structured_output;
   if (!d) return { naoRodou: "a resposta não veio no formato pedido" };
@@ -129,6 +151,7 @@ async function decidir(caso, pasta) {
 
 async function abrir(caso, pasta) {
   const r = await claude(["-p", caso.pedido, "--tools", "Skill,Read,Glob,Grep", "--max-turns", "2", "--output-format", "stream-json", "--verbose"], pasta);
+  gastar(r.fim);
   if (r.falha) return { naoRodou: r.falha };
   const abriu = r.eventos.some((e) => e.type === "assistant" && e.message.content.some((c) => c.type === "tool_use" && c.name === "Skill" && c.input.skill === "atelie"));
   return { erros: abriu === caso.abre ? [] : [abriu ? "abriu a skill sem precisar" : "não abriu a skill"] };
@@ -136,6 +159,11 @@ async function abrir(caso, pasta) {
 
 const erros = conferir();
 console.log(erros.length ? `Arquivos: ${erros.length} problema(s)\n${erros.map((e) => `- ${e}`).join("\n")}` : "Arquivos: tudo certo");
+if (process.argv.includes("--conferir")) {
+  const base = pesar("SKILL.md");
+  console.log(`Peso em tokens, aproximado. SKILL.md: ${base}. Com a referência de quem manda:`);
+  for (const f of ["ideia", "garden", "ai-design", "awwwards", "emil", "review", "cacar", "evoluir"]) console.log(`  ${f.padEnd(10)} ${base + pesar(`referencias/${f}.md`)}`);
+}
 if (process.argv.includes("--conferir") || erros.length) process.exit(erros.length ? 1 : 0);
 
 const filtro = process.argv.slice(2);
@@ -166,4 +194,5 @@ try {
   rmSync(pasta, { recursive: true, force: true });
 }
 console.log(`\n${total - reprovou - parou} de ${total} passaram${reprovou ? `, ${reprovou} reprovaram` : ""}${parou ? `, ${parou} não rodaram` : ""}`);
+console.log(`Gasto: ${Math.round(gasto.tokens / 1000)} mil tokens, contando o cache; ${gasto.dolares.toFixed(2)} dólares a preço de API`);
 process.exit(reprovou ? 1 : parou ? 2 : 0);
