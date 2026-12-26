@@ -1,11 +1,15 @@
 # Evoluir: a skill muda com prova
 
+A maior parte da evolução é automática: no fim de cada tarefa a skill anota, e o que se repete vira regra
+na memória desta pessoa, sem custo e sem pergunta. Este arquivo é para o passo seguinte: levar uma regra
+para os arquivos da skill, que são públicos e valem para todos. Só quando a pessoa pedir.
+
 A evolução não tem fim, mas cada volta tem: **uma mudança, uma prova**. Regra sem prova só engorda a
 skill, e skill gorda custa mais e obedece menos.
 
 ## 1. O que amadureceu
 
-Rode `cerebro.mjs maduro`. Viram candidatas a queixa que se repetiu e a presa que já serviu três vezes.
+Rode `cerebro.mjs maduro`. São candidatas a regra da memória e a presa que já serviu três vezes.
 Também vale um erro que a pessoa apontar agora. **Nada amadureceu? Diga isso e pare.** Não invente melhoria.
 
 Escolha uma: a que mais custou retrabalho. Decida onde ela mora:

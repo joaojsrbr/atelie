@@ -1,10 +1,10 @@
 // A memória da skill: o que a pessoa aprovou e recusou (gosto) e o que foi aprendido em referências (presas).
 //   node cerebro.mjs lembrar [palavras do trabalho] [--projeto nome] [--limite 1000] [--tudo]
-//   node cerebro.mjs anotar recusado|aprovado|jeito|presa 'texto' [--projeto nome] [--novo]
-//   node cerebro.mjs reforcar id ['texto novo']     aconteceu de novo
-//   node cerebro.mjs digerir id                     virou regra da skill
+//   node cerebro.mjs anotar recusado|aprovado|jeito|erro|presa 'texto' [--projeto nome] [--novo]
+//   node cerebro.mjs reforcar id ['texto novo']     aconteceu de novo; na segunda vez vira regra sozinha
+//   node cerebro.mjs digerir id                     foi para os arquivos da skill
 //   node cerebro.mjs esquecer id
-//   node cerebro.mjs maduro                         o que já pode virar regra, e o que está parado
+//   node cerebro.mjs maduro                         o que já pode ir para a skill, e o que está parado
 // Tudo fica em markdown, para a pessoa ler e corrigir à mão. ATELIE_PESSOAL aponta para outra pasta.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
@@ -13,12 +13,13 @@ import { fileURLToPath } from "node:url";
 
 const SKILL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PASTA = process.env.ATELIE_PESSOAL || SKILL;
-const SECOES = { recusado: "Recusado", aprovado: "Aprovado", jeito: "Jeito de trabalhar", presa: "Presas" };
+const SECOES = { recusado: "Recusado", aprovado: "Aprovado", jeito: "Jeito de trabalhar", erro: "Erros meus", presa: "Presas" };
 const CARACTERES_POR_TOKEN = 2.26; // medido no português desta skill
 const MAX_PALAVRAS = 40;
-const REPETIU = { gosto: 2, presa: 3 }; // vezes até virar candidata a regra
+const REPETIU = { gosto: 2, presa: 3 }; // vezes até amadurecer
 const PARADA_DIAS = 120;
 
+const madura = (it) => it.vezes >= REPETIU[it.nome === "presas.md" ? "presa" : "gosto"];
 const hoje = () => new Date().toLocaleDateString("sv-SE"); // AAAA-MM-DD no fuso da pessoa
 const tokens = (s) => Math.ceil(s.length / CARACTERES_POR_TOKEN);
 const sair = (msg) => { console.error(msg); process.exit(1); };
@@ -107,20 +108,26 @@ const comandos = {
     const ordem = (a, b) => nota(b) - nota(a) || b.visto.localeCompare(a.visto);
     const gosto = vivas.filter((it) => it.nome !== "presas.md");
     const presas = vivas.filter((it) => it.nome === "presas.md");
-    // Recusa entra primeiro: esquecer uma custa uma rodada inteira. Presa só aparece se tem a ver.
+    // O que se repetiu vem primeiro, depois as recusas: esquecer uma custa uma rodada inteira.
+    // Presa só aparece se tem a ver.
+    const recusa = (it) => it.secao === SECOES.recusado;
     const fila = [
-      ...gosto.filter((it) => it.secao === SECOES.recusado).sort(ordem),
-      ...gosto.filter((it) => it.secao !== SECOES.recusado).sort(ordem),
+      ...gosto.filter(madura).sort(ordem),
+      ...gosto.filter((it) => !madura(it) && recusa(it)).sort(ordem),
+      ...gosto.filter((it) => !madura(it) && !recusa(it)).sort(ordem),
       ...(tudo ? presas : presas.filter((it) => emComum(busca, it.raizes)).sort(ordem).slice(0, 4)),
     ];
     let sobra = tudo ? Infinity : limite;
     const cabe = new Set(fila.filter((it) => { const t = tokens(mostrar(it)); if (t > sobra) return false; sobra -= t; return true; }));
+    const grupo = (it) => (it.nome !== "presas.md" && madura(it) ? "Regras: aconteceram de novo. Confira uma a uma antes de entregar" : it.secao);
+    const regras = gosto.filter((it) => madura(it) && cabe.has(it));
+    if (regras.length) console.log(`${grupo(regras[0])}\n${regras.sort(ordem).map((it) => `(${it.secao}) ${mostrar(it)}`).join("\n")}`);
     for (const secao of new Set(fila.map((it) => it.secao))) {
-      const itens = fila.filter((it) => it.secao === secao && cabe.has(it));
+      const itens = fila.filter((it) => grupo(it) === secao && cabe.has(it));
       if (itens.length) console.log(`${secao}\n${itens.map(mostrar).join("\n")}`);
     }
     const fora = fila.filter((it) => !cabe.has(it));
-    const recusas = fora.filter((it) => it.secao === SECOES.recusado).length;
+    const recusas = fora.filter(recusa).length;
     if (fora.length) console.log(`Não couberam ${fora.length}${recusas ? `, ${recusas} delas recusas` : ""}. Para ver: --tudo`);
     const caladas = presas.length - fila.filter((it) => it.nome === "presas.md").length;
     if (caladas > 0) console.log(`${caladas} presa(s) sem relação com estas palavras.`);
@@ -162,8 +169,10 @@ const comandos = {
     const vezes = it.vezes + 1;
     gravar(it.nome, (l) => l.splice(it.de, it.ate - it.de + 1, linhaDe(texto, vezes, hoje(), it.digerida)));
     console.log(`×${vezes}: ${texto}`);
-    if (it.digerida) console.log("Esta já virou regra da skill e voltou a acontecer: a regra não está funcionando. Avise a pessoa.");
-    else if (vezes >= REPETIU[it.nome === "presas.md" ? "presa" : "gosto"]) console.log("Já pode virar regra: ofereça /atelie evoluir.");
+    if (it.nome === "presas.md") return;
+    if (it.digerida) console.log("Esta já é regra da skill e voltou a acontecer: a regra não está funcionando. Avise a pessoa.");
+    else if (vezes === REPETIU.gosto) console.log("Virou regra: agora aparece sempre, antes de tudo.");
+    else if (it.secao !== SECOES.aprovado) console.log("Já era regra e falhou de novo. Reescreva como conferência, com um número ou um lugar para olhar, e conte à pessoa.");
   },
 
   digerir([id]) {
@@ -181,10 +190,10 @@ const comandos = {
   maduro() {
     const its = todas();
     const vivas = its.filter((it) => !it.digerida);
-    const prontas = vivas.filter((it) => it.vezes >= REPETIU[it.nome === "presas.md" ? "presa" : "gosto"]).sort((a, b) => b.vezes - a.vezes);
+    const prontas = vivas.filter(madura).sort((a, b) => b.vezes - a.vezes);
     const corte = new Date(Date.now() - PARADA_DIAS * 864e5).toLocaleDateString("sv-SE");
     const paradas = vivas.filter((it) => it.nome === "presas.md" && it.visto && it.visto < corte);
-    console.log(prontas.length ? `Podem virar regra\n${prontas.map((it) => `${mostrar(it)} (${it.nome})`).join("\n")}` : "Nada amadureceu ainda.");
+    console.log(prontas.length ? `Maduras: podem ir para a skill\n${prontas.map((it) => `${mostrar(it)} (${it.nome})`).join("\n")}` : "Nada amadureceu ainda.");
     if (paradas.length) console.log(`Presas sem uso há ${PARADA_DIAS} dias\n${paradas.map(mostrar).join("\n")}`);
     console.log(`Memória: ${vivas.length} vivas, ${its.length - vivas.length} digeridas, cerca de ${tokens(vivas.map(mostrar).join("\n"))} tokens.`);
   },

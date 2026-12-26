@@ -58,6 +58,19 @@
       "espera": { "manda": ["Caçar"], "primeira_acao": ["abrir_a_referencia"], "le": ["cacar.md"], "edita": [false] }
     },
     {
+      "id": "cacar-sem-comando",
+      "porque": "Mostrar um site de que gostou já é pedir para guardar o que ele ensina.",
+      "pedido": "olha que legal esse site https://example.com",
+      "espera": { "manda": ["Caçar"], "primeira_acao": ["abrir_a_referencia"], "edita": [false] }
+    },
+    {
+      "id": "aprende-sem-comando",
+      "porque": "Elogio também ensina, e a pessoa não precisa mandar anotar.",
+      "contexto": "Você acabou de entregar uma tela de metas em que o valor é editado na própria linha. A resposta da pessoa foi o pedido abaixo.",
+      "pedido": "agora sim, ficou ótimo",
+      "espera": { "primeira_acao": ["so_anotar"] }
+    },
+    {
       "id": "evoluir",
       "porque": "Sem prova de que algo se repetiu, a skill não muda.",
       "pedido": "evoluir",

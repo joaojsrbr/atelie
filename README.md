@@ -39,15 +39,15 @@ Abra uma sessão nova do Claude Code depois de instalar. A memória e o sorteio 
 /atelie direto deixa esse formulário mais claro
 /atelie só parecer dessa tela
 /atelie barato tela de metas
-/atelie caçar https://um-site-que-voce-admira.com
-/atelie evoluir
+/atelie olha que legal esse site: https://um-site-que-voce-admira.com
 ```
 
 - `só ideias`: para antes de construir.
 - `direto`: não para para mostrar a direção.
 - `só parecer`: dá nota e consertos, sem editar nada.
 - `com júri`: um subagente novo dá a nota sem saber a intenção.
-- `barato`: gasta menos: não abre ferramentas, faz menos ideias e capturas, e não dá nota.
+- `barato`: gasta menos: não abre ferramentas, faz menos ideias e capturas, e não dá nota. Mudança pequena já
+  segue esse caminho sozinha.
 
 ## O cérebro
 
@@ -65,12 +65,19 @@ node scripts/cerebro.mjs lembrar --tudo
 
 ## O predador
 
-- **Caçar:** a skill usa uma referência de verdade e guarda até três mecanismos dela, nunca a aparência. A
-  presa volta sozinha quando um trabalho parecido aparece, e poupa abrir tudo de novo.
-- **Evoluir:** queixa que se repetiu, ou presa que serviu três vezes, pode virar regra da skill. Primeiro um
-  teste mostra a falha, depois a regra muda, e ela só fica se nenhum teste antigo cair e você aprovar.
+Nada disso precisa de comando. No fim de cada tarefa, a skill:
 
-A evolução não engorda a skill: cada arquivo tem um teto de tokens, e regra nova entra no lugar de outra.
+- **Aprende com você:** anota a sua reação, mesmo um "ficou bom".
+- **Aprende com o próprio erro:** anota o que teve de consertar.
+- **Caça:** guarda o mecanismo das ferramentas que abriu, nunca a aparência. A presa volta sozinha quando um
+  trabalho parecido aparece. Mostrar um site de que você gostou também é caça.
+- **Evolui:** o que acontece pela segunda vez vira regra. Regra aparece antes de tudo e é conferida uma a uma
+  antes da entrega. Falhou de novo? É reescrita de forma mais concreta.
+
+Essa evolução fica na sua máquina e não gasta uso com testes. Levar uma regra para os arquivos da skill, que
+são públicos, só acontece se você pedir com `/atelie evoluir`: um teste mostra a falha, a regra muda, e ela só
+fica se nenhum teste antigo cair e você aprovar. Cada arquivo tem um teto de tokens, então regra nova entra
+no lugar de outra.
 
 ## Arquivos
 

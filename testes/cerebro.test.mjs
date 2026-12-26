@@ -47,11 +47,22 @@ caso("linha parecida não duplica, mesmo no lado oposto", ({ roda, le }) => {
   assert.equal(roda("anotar", "aprovado", "borda colorida no card do painel · pode usar", "--novo").codigo, 0);
 });
 
-caso("reforçar conta, troca o texto e amadurece", ({ roda, id }) => {
+caso("na segunda vez vira regra sozinha, vem primeiro e mostra o lado", ({ roda, id }) => {
+  roda("anotar", "recusado", "neon roxo no fundo · nunca");
   roda("anotar", "recusado", "tela genérica · começar pela estrutura");
   const r = roda("reforcar", id("tela genérica"), "tela genérica de novo · três estruturas antes do visual");
-  assert.match(r.sai, /×2: .*três estruturas[^]*evoluir/);
-  assert.match(roda("maduro").sai, /Podem virar regra\n.*três estruturas.*×2/);
+  assert.match(r.sai, /×2: .*três estruturas[^]*Virou regra/);
+  assert.match(roda("lembrar", "neon").sai, /^Regras.*\n\(Recusado\) .*três estruturas.*×2\nRecusado\n.*neon/);
+  assert.match(roda("reforcar", id("três estruturas")).sai, /falhou de novo/);
+  assert.match(roda("maduro").sai, /Maduras.*\n.*três estruturas.*×3/);
+});
+
+caso("regra aprovada que se repete não é falha, e erro próprio tem seção", ({ roda, le, id }) => {
+  roda("anotar", "aprovado", "valor editável na linha · repetir");
+  roda("reforcar", id("valor editável"));
+  assert.doesNotMatch(roda("reforcar", id("valor editável")).sai, /falhou/);
+  roda("anotar", "erro", "título cortado a 390 px · medir o nome mais comprido");
+  assert.ok(le("gosto.md").indexOf("título cortado") > le("gosto.md").indexOf("## Erros meus"));
 });
 
 caso("digerida sai da lembrança e avisa se voltar", ({ roda, id }) => {

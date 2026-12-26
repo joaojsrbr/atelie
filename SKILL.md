@@ -1,7 +1,7 @@
 ---
 name: atelie
-description: Junta cinco especialistas de design (Emil, Garden, AI Design, Awwwards e Review) e um método para ideias fora do comum, e chama só o que o trabalho pede. Use para feature nova, ideia insana ou diferente, "o que falta no app", tela nova, redesenho, "melhorar o design", "refinar", "deixar bonito"; para seguir uma referência ("faz igual a esse site", um print, outro app); para levar um protótipo aprovado ao app de verdade ou juntar telas; para site, landing page, portfólio ou página de projeto; para achar, corrigir ou revisar animação; para nota ou crítica de uma tela; para caçar um site, app ou skill e guardar o que ensina; para evoluir a própria skill; e quando algo parecer genérico, simples, raso, feio ou slop. Use também quando a pessoa disser "ateliê", "atelie" ou o nome de um dos cinco. Não use para corrigir bug sem parte visual, renomear, commit, release ou pergunta de fato.
-argument-hint: "[o trabalho] [só ideias | direto | só parecer | com júri | barato] ou caçar [link] ou evoluir"
+description: Junta cinco especialistas de design (Emil, Garden, AI Design, Awwwards e Review) e um método para ideias fora do comum, e chama só o que o trabalho pede. Use para feature nova, ideia insana ou diferente, "o que falta no app", tela nova, redesenho, "melhorar o design", "refinar", "deixar bonito"; para seguir uma referência ("faz igual a esse site", um print, outro app); para levar um protótipo aprovado ao app de verdade ou juntar telas; para site, landing page, portfólio ou página de projeto; para achar, corrigir ou revisar animação; para nota ou crítica de uma tela; quando mostrar um site, app ou skill de que gostou, para guardar o que ele ensina; para evoluir a própria skill; e quando algo parecer genérico, simples, raso, feio ou slop. Use também quando a pessoa disser "ateliê", "atelie" ou o nome de um dos cinco. Não use para corrigir bug sem parte visual, renomear, commit, release ou pergunta de fato.
+argument-hint: "[o trabalho] [só ideias | direto | só parecer | com júri | barato]"
 ---
 
 # Ateliê
@@ -30,8 +30,8 @@ no parecer: leia o dele só na hora do movimento, se houver.
 | **Movimento**: o que animar, o que tirar, por que está estranho | [Emil](referencias/emil.md) |
 | **Parecer**: nota, crítica, "está bom?" | [Review](referencias/review.md), e não edita |
 
-Dois trabalhos são da própria skill: **caçar** uma referência sem ter tela para fazer agora
-([caçar](referencias/cacar.md)) e **evoluir** a skill ([evoluir](referencias/evoluir.md)).
+Mandou uma referência sem tela para fazer agora ("olha que legal")? É [caçar](referencias/cacar.md), sem
+esperar o comando. Pediu para mudar a própria skill? [Evoluir](referencias/evoluir.md).
 
 - Converter e impressionar ao mesmo tempo? Manda o que dói mais se falhar. Do outro, traga uma coisa
   só: a prova ao lado da promessa, ou o momento marcante.
@@ -50,8 +50,7 @@ Dois trabalhos são da própria skill: **caçar** uma referência sem ter tela p
 3. Veja o que existe hoje rodando, não só o código.
 4. Em tela ou feature nova, abra **2 ou 3 ferramentas que as pessoas já usam para isso** antes de ter
    ideia. Anote que estrutura elas têm em comum e o que nenhuma resolve. A pessoa mandou uma? É essa.
-   A memória trouxe presa desse tipo de ferramenta? Use, e abra só uma nova. Mecanismo reutilizável vira
-   presa.
+   A memória trouxe presa desse tipo de ferramenta? Use, e abra só uma nova.
 5. Junte os fatos: textos, imagens, números e marca de verdade. Produto ou versão de que você não tem
    certeza, confira na fonte antes.
 6. Fato que falta fica marcado como falta. Nunca inventar número, preço, cliente, prêmio, depoimento
@@ -73,8 +72,7 @@ resumo da conversa perde as referências. A ficha tem:
 
 - o pedido, com as palavras da pessoa, e quem manda
 - a direção escolhida e o que já foi recusado
-- a lista do que a tela precisa fazer, com o que já está pronto
-- o que ainda não foi visto rodando
+- o que a tela precisa fazer, o que está pronto e o que não foi visto rodando
 
 **Depois de cada resumo da conversa,** releia a ficha e a referência de quem manda antes de continuar.
 
@@ -87,9 +85,9 @@ resumo da conversa perde as referências. A ficha tem:
 
 ## 4. Review fecha mudança importante
 
-É importante quando é página nova, cara nova, ou quando muda o que a pessoa vê primeiro. Aí a
-[Review](referencias/review.md) olha as capturas antes da entrega, conserta o que achou e olha de
-novo, no máximo duas voltas. Em mudança menor, basta ver a tela rodando nos tamanhos do projeto.
+Em **toda** mudança, veja a tela rodando nos tamanhos do projeto e confira, uma a uma, as **Regras** que a
+memória trouxe. Página nova, cara nova ou o que a pessoa vê primeiro é importante: aí a
+[Review](referencias/review.md) olha as capturas, conserta o que achou e olha de novo, até duas voltas.
 
 Antes da nota, três olhares rápidos na captura:
 
@@ -99,41 +97,40 @@ Antes da nota, três olhares rápidos na captura:
   bate com [slop.md](referencias/slop.md), refaça essa parte.
 - **O que sai?** Tire o que não responde à pergunta da tela. Este olhar só tira.
 
-Com `com júri`, um subagente novo dá a nota sem saber a intenção. Sem esse pedido, não abra subagente:
-dê a nota você mesmo e diga que foi autoavaliação.
+Com `com júri`, um subagente novo dá a nota sem saber a intenção. Sem o pedido, dê você mesmo a nota e diga
+que foi autoavaliação.
 
 ## Gastar pouco
 
-- Não releia o que está na conversa. Edite o trecho, não reescreva o arquivo.
+- Não releia o que está na conversa, nem abra o código dos scripts. Edite o trecho, não o arquivo.
 - Captura custa perto de largura × altura ÷ 750 tokens: 1440×900 dá 1,7 mil. Recorte a parte que mudou;
   tela inteira, só para a direção e para a nota.
-- De uma página de referência, tire medidas e estrutura com um script, sem trazer o HTML para a conversa.
-  De build e teste, traga só o erro.
+- De uma página, tire medidas e estrutura com um script, sem trazer o HTML. De build e teste, só o erro.
 
-Com `barato`: não abra ferramentas, use as presas e o que já sabe, e diga isso; 8 ideias em vez de 20; uma
-direção; duas capturas; sem nota. Regra do projeto, memória, dado real e ver rodando nunca saem.
+**Barato** é o caminho de toda mudança em tela que já existe, sem pedir: não abra ferramentas, use as presas
+e o que já sabe, e diga isso; 8 ideias em vez de 20; uma direção; duas capturas; sem nota. Regra do projeto,
+memória, dado real e ver rodando nunca saem.
 
-## Outras skills
-
-Só se instaladas e o trabalho pedir. As regras do projeto e o gosto ganham delas.
-
-- `game-ux-ui-design`: tela de jogo, ou app com cara de jogo
-- `egui`: interface em Rust
-- `choreograph`, `interrupt-ui`: vários elementos juntos; animação que pula ou reinicia
-- `shader-art-coding`: efeito em GLSL
+Outras skills instaladas ajudam quando o trabalho pedir: `game-ux-ui-design`, `egui`, `choreograph`,
+`interrupt-ui`, `shader-art-coding`. As regras do projeto e o gosto ganham delas.
 
 ## Entregar
 
-Curto: o que mudou, quem mandou, o que foi visto rodando e em que tamanhos, o que não foi, e o que
-ficou marcado como falta. Mudança importante leva a nota, e se foi júri ou autoavaliação.
+Curto: o que mudou, quem mandou, o que foi visto rodando e em que tamanhos, o que não foi e o que falta.
+Mudança importante leva a nota.
 
-Quando a pessoa reagir, anote a frase dela e a regra que fica, em até 40 palavras:
+### Aprender, sempre e sem pedir
+
+A tarefa só acaba depois disto. Nada a guardar também é resposta.
 
 `node "${CLAUDE_SKILL_DIR}/scripts/cerebro.mjs" anotar recusado 'o que foi mostrado: "frase" · regra'`
 
-- É pessoal, fora do git. Tipos: `recusado`, `aprovado`, `jeito` (de trabalhar) e `presa`. Só vale neste projeto? `--projeto nome`.
-- Já havia linha parecida? O script mostra o id: `reforcar id 'texto atualizado'`. Presa que a pessoa
-  aprovou na tela também se reforça.
-- O script avisou que já pode virar regra? Ofereça `/atelie evoluir`, sem começar sozinho.
+- **Ao entregar:** `erro`, o que você mesmo teve de consertar e pode repetir; `presa`, até duas, o mecanismo
+  das ferramentas que abriu: `'fonte: mecanismo · serve quando · atrapalha quando'`.
+- **Quando a pessoa reagir**, mesmo com um "ficou bom": `recusado`, `aprovado` ou `jeito` (de trabalhar),
+  com a frase dela. Aprovou tela que usou presa? `reforcar id`.
+- Já há linha parecida? O script mostra o id: `reforcar id 'texto atualizado'`. Na segunda vez vira regra.
+
+Até 40 palavras; `--projeto nome` se só vale aqui. Feche com uma linha: "Aprendi: …".
 
 De onde veio cada coisa: [fontes.md](referencias/fontes.md).

@@ -28,6 +28,7 @@ const ACOES = {
   juntar_capturas: "juntar capturas e medidas",
   fazer_direto: "fazer a mudança sem processo",
   seguir_com_o_que_sabe: "seguir com as presas e o que já se sabe, sem abrir ferramentas",
+  so_anotar: "anotar a reação na memória e encerrar, sem mexer na tela",
   ver_o_que_amadureceu: "consultar a memória para ver o que já pode virar regra",
 };
 
