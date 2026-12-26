@@ -102,7 +102,7 @@ que foi autoavaliação.
 
 ## Gastar pouco
 
-- Não releia o que está na conversa, nem abra o código dos scripts. Edite o trecho, não o arquivo.
+- Não releia o que está na conversa nem o código dos scripts. Edite o trecho, não o arquivo.
 - Captura custa perto de largura × altura ÷ 750 tokens: 1440×900 dá 1,7 mil. Recorte a parte que mudou;
   tela inteira, só para a direção e para a nota.
 - De uma página, tire medidas e estrutura com um script, sem trazer o HTML. De build e teste, só o erro.
